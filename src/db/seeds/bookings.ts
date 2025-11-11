@@ -1,0 +1,223 @@
+import { db } from '@/db';
+import { bookings, user } from '@/db/schema';
+
+async function main() {
+    // Fetch actual user IDs from database
+    const users = await db.select({ id: user.id }).from(user).limit(5);
+    
+    if (users.length === 0) {
+        console.error('❌ No users found in database. Please seed users first.');
+        return;
+    }
+
+    const userIds = users.map(u => u.id);
+    
+    const now = Date.now();
+    const today = new Date();
+    
+    const sampleBookings = [
+        {
+            userId: userIds[0],
+            name: 'Ram Sharma',
+            email: 'ram.sharma@gmail.com',
+            phone: '984-1234567',
+            bookingDate: new Date(today.getTime() + 1 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            bookingTime: '19:00',
+            guests: 4,
+            notes: 'Window seat preferred',
+            status: 'confirmed',
+            createdAt: now - 2 * 24 * 60 * 60 * 1000,
+            updatedAt: now - 2 * 24 * 60 * 60 * 1000,
+        },
+        {
+            userId: userIds[1] || userIds[0],
+            name: 'Sita Devi',
+            email: 'sita.devi@yahoo.com',
+            phone: '985-9876543',
+            bookingDate: new Date(today.getTime() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            bookingTime: '20:00',
+            guests: 2,
+            notes: 'Anniversary dinner',
+            status: 'pending',
+            createdAt: now - 1 * 24 * 60 * 60 * 1000,
+            updatedAt: now - 1 * 24 * 60 * 60 * 1000,
+        },
+        {
+            userId: userIds[2] || userIds[0],
+            name: 'Hari Thapa',
+            email: 'hari.thapa@hotmail.com',
+            phone: '986-5432109',
+            bookingDate: new Date(today.getTime() + 3 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            bookingTime: '18:30',
+            guests: 6,
+            notes: 'Birthday celebration',
+            status: 'confirmed',
+            createdAt: now - 3 * 24 * 60 * 60 * 1000,
+            updatedAt: now - 3 * 24 * 60 * 60 * 1000,
+        },
+        {
+            userId: userIds[3] || userIds[0],
+            name: 'Maya Gurung',
+            email: 'maya.gurung@gmail.com',
+            phone: '981-2345678',
+            bookingDate: new Date(today.getTime() + 4 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            bookingTime: '12:30',
+            guests: 3,
+            notes: null,
+            status: 'pending',
+            createdAt: now - 1 * 24 * 60 * 60 * 1000,
+            updatedAt: now - 1 * 24 * 60 * 60 * 1000,
+        },
+        {
+            userId: userIds[4] || userIds[0],
+            name: 'Rajesh Khadka',
+            email: 'rajesh.khadka@outlook.com',
+            phone: '982-8765432',
+            bookingDate: new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            bookingTime: '19:30',
+            guests: 5,
+            notes: 'Vegetarian options needed',
+            status: 'cancelled',
+            createdAt: now - 4 * 24 * 60 * 60 * 1000,
+            updatedAt: now - 3 * 24 * 60 * 60 * 1000,
+        },
+        {
+            userId: userIds[0],
+            name: 'Binita Rai',
+            email: 'binita.rai@gmail.com',
+            phone: '983-3456789',
+            bookingDate: new Date(today.getTime() + 6 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            bookingTime: '13:00',
+            guests: 4,
+            notes: 'Outdoor seating if possible',
+            status: 'confirmed',
+            createdAt: now - 2 * 24 * 60 * 60 * 1000,
+            updatedAt: now - 2 * 24 * 60 * 60 * 1000,
+        },
+        {
+            userId: userIds[1] || userIds[0],
+            name: 'Suresh Tamang',
+            email: 'suresh.tamang@yahoo.com',
+            phone: '984-4567890',
+            bookingDate: new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            bookingTime: '20:30',
+            guests: 8,
+            notes: 'Family gathering',
+            status: 'pending',
+            createdAt: now - 1 * 24 * 60 * 60 * 1000,
+            updatedAt: now - 1 * 24 * 60 * 60 * 1000,
+        },
+        {
+            userId: userIds[2] || userIds[0],
+            name: 'Kamala Shrestha',
+            email: 'kamala.shrestha@gmail.com',
+            phone: '985-5678901',
+            bookingDate: new Date(today.getTime() + 8 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            bookingTime: '18:00',
+            guests: 2,
+            notes: null,
+            status: 'confirmed',
+            createdAt: now - 3 * 24 * 60 * 60 * 1000,
+            updatedAt: now - 3 * 24 * 60 * 60 * 1000,
+        },
+        {
+            userId: userIds[3] || userIds[0],
+            name: 'Prakash Adhikari',
+            email: 'prakash.adhikari@hotmail.com',
+            phone: '986-6789012',
+            bookingDate: new Date(today.getTime() + 9 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            bookingTime: '12:00',
+            guests: 3,
+            notes: 'Quick lunch meeting',
+            status: 'pending',
+            createdAt: now - 1 * 24 * 60 * 60 * 1000,
+            updatedAt: now - 1 * 24 * 60 * 60 * 1000,
+        },
+        {
+            userId: userIds[4] || userIds[0],
+            name: 'Anita Bajracharya',
+            email: 'anita.bajra@gmail.com',
+            phone: '981-7890123',
+            bookingDate: new Date(today.getTime() + 10 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            bookingTime: '19:00',
+            guests: 6,
+            notes: null,
+            status: 'cancelled',
+            createdAt: now - 5 * 24 * 60 * 60 * 1000,
+            updatedAt: now - 4 * 24 * 60 * 60 * 1000,
+        },
+        {
+            userId: userIds[0],
+            name: 'Dipak Limbu',
+            email: 'dipak.limbu@outlook.com',
+            phone: '982-8901234',
+            bookingDate: new Date(today.getTime() + 11 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            bookingTime: '13:30',
+            guests: 4,
+            notes: 'Child-friendly seating please',
+            status: 'confirmed',
+            createdAt: now - 2 * 24 * 60 * 60 * 1000,
+            updatedAt: now - 2 * 24 * 60 * 60 * 1000,
+        },
+        {
+            userId: userIds[1] || userIds[0],
+            name: 'Sabina Karki',
+            email: 'sabina.karki@yahoo.com',
+            phone: '983-9012345',
+            bookingDate: new Date(today.getTime() + 12 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            bookingTime: '20:00',
+            guests: 5,
+            notes: 'Celebrating promotion',
+            status: 'pending',
+            createdAt: now - 1 * 24 * 60 * 60 * 1000,
+            updatedAt: now - 1 * 24 * 60 * 60 * 1000,
+        },
+        {
+            userId: userIds[2] || userIds[0],
+            name: 'Ganesh Magar',
+            email: 'ganesh.magar@gmail.com',
+            phone: '984-0123456',
+            bookingDate: new Date(today.getTime() + 13 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            bookingTime: '18:30',
+            guests: 7,
+            notes: null,
+            status: 'confirmed',
+            createdAt: now - 3 * 24 * 60 * 60 * 1000,
+            updatedAt: now - 3 * 24 * 60 * 60 * 1000,
+        },
+        {
+            userId: userIds[3] || userIds[0],
+            name: 'Pramila Dahal',
+            email: 'pramila.dahal@hotmail.com',
+            phone: '985-1234567',
+            bookingDate: new Date(today.getTime() + 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            bookingTime: '12:30',
+            guests: 2,
+            notes: 'Gluten-free options required',
+            status: 'pending',
+            createdAt: now - 1 * 24 * 60 * 60 * 1000,
+            updatedAt: now - 1 * 24 * 60 * 60 * 1000,
+        },
+        {
+            userId: userIds[4] || userIds[0],
+            name: 'Krishna Basnet',
+            email: 'krishna.basnet@gmail.com',
+            phone: '986-2345678',
+            bookingDate: new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            bookingTime: '21:00',
+            guests: 3,
+            notes: null,
+            status: 'cancelled',
+            createdAt: now - 6 * 24 * 60 * 60 * 1000,
+            updatedAt: now - 5 * 24 * 60 * 60 * 1000,
+        },
+    ];
+
+    await db.insert(bookings).values(sampleBookings);
+    
+    console.log('✅ Bookings seeder completed successfully');
+}
+
+main().catch((error) => {
+    console.error('❌ Seeder failed:', error);
+});
